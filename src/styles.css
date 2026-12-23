@@ -264,8 +264,8 @@ html.lite .grid-bg { display: none; }
 .stack-strip .lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.2em; color: var(--dim); text-transform: uppercase; margin-bottom: 12px; }
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .marquee .track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-.marquee .group { display: flex; gap: 0 16px; padding-right: 16px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
-.marquee .group i { font-style: normal; color: #2e2e33; }
+.marquee .group { display: flex; gap: 0 16px; padding-right: 16px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--ink); text-transform: uppercase; white-space: nowrap; }
+.marquee .group i { font-style: normal; color: #4f4f57; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 html.lite .marquee .track, html.rm .marquee .track { animation: none; }
 html.lite .marquee, html.rm .marquee { -webkit-mask-image: none; mask-image: none; }
