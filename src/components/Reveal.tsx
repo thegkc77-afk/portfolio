@@ -10,10 +10,12 @@ type Props = {
   y?: number
   className?: string
   as?: 'div' | 'section' | 'article' | 'li' | 'tr'
+  /** viewport margin for the reveal trigger; default fires at 60% of the viewport */
+  margin?: string
 }
 
 /** Scroll reveal: fires once when the element reaches 60% of the viewport. */
-export function Reveal({ children, delay = 0, y = 24, className }: Props) {
+export function Reveal({ children, delay = 0, y = 24, className, margin }: Props) {
   const { lite, reduced } = usePrefs()
   if (lite || reduced) return <div className={className}>{children}</div>
   return (
@@ -21,7 +23,7 @@ export function Reveal({ children, delay = 0, y = 24, className }: Props) {
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -40% 0px' }}
+      viewport={{ once: true, margin: margin ?? '0px 0px -40% 0px' }}
       transition={{ duration: 0.6, delay, ease: EASE }}
     >
       {children}

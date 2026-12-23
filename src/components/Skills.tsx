@@ -16,7 +16,7 @@ export function Skills() {
         </div>
         <dl className="skill-rows">
           {ROWS.map((r, i) => (
-            <Reveal key={r.g} delay={i * 0.06} y={16}>
+            <Reveal key={r.g} delay={i * 0.06} y={16} margin="0px 0px -8% 0px">
               <div className="skill-row">
                 <dt>{r.g}</dt>
                 <div className="items">
