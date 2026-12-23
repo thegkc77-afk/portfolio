@@ -223,13 +223,13 @@ html.lite .shader-frame { display: none; }
   position: absolute;
   left: 0;
   top: 0;
-  width: 44vmax;
-  height: 44vmax;
-  margin: -22vmax 0 0 -22vmax;
+  width: 56vmax;
+  height: 56vmax;
+  margin: -28vmax 0 0 -28vmax;
   border-radius: 50%;
   background:
-    radial-gradient(circle closest-side at 61% 66%, rgba(255, 132, 58, 0.10) 0%, rgba(255, 120, 50, 0.05) 26%, rgba(255, 110, 45, 0.015) 50%, transparent 68%),
-    radial-gradient(circle closest-side at 44% 44%, rgba(128, 160, 208, 0.16) 0%, rgba(116, 146, 196, 0.125) 22%, rgba(100, 130, 180, 0.085) 40%, rgba(84, 110, 156, 0.045) 58%, rgba(70, 92, 132, 0.018) 76%, transparent 92%);
+    radial-gradient(circle closest-side at 64% 66%, rgba(255, 140, 70, 0.20) 0%, rgba(255, 122, 52, 0.115) 26%, rgba(255, 110, 45, 0.04) 52%, transparent 74%),
+    radial-gradient(circle closest-side at 50% 50%, rgba(152, 184, 230, 0.44) 0%, rgba(138, 170, 220, 0.365) 20%, rgba(120, 152, 204, 0.28) 38%, rgba(100, 128, 176, 0.18) 56%, rgba(80, 104, 148, 0.09) 74%, transparent 96%);
   opacity: 0;
   transition: opacity 700ms var(--ease-out-soft);
   will-change: transform;
@@ -257,9 +257,7 @@ html.lite .glow { display: none; }
     padding: 8px 6px;
     border-radius: 20px;
     border: 1px solid rgba(242, 241, 238, 0.12);
-    background: rgba(10, 10, 11, 0.94);
-    backdrop-filter: blur(16px) saturate(120%);
-    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    background: #0a0a0b;
     box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
   }
   .bottom-bar a {
