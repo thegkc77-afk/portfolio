@@ -1,6 +1,8 @@
 import { LazyMotion, domAnimation } from 'framer-motion'
 import { Suspense, lazy } from 'react'
 import { Outlet, RouterProvider, createBrowserRouter } from 'react-router-dom'
+import { BottomBar } from './components/BottomBar'
+import { CursorGlow } from './components/CursorGlow'
 import { Navbar } from './components/Navbar'
 import { ScrollManager } from './components/ScrollManager'
 import { PrefsProvider } from './lib/prefs'
@@ -15,9 +17,11 @@ function Layout() {
       <a className="skip" href="#main">
         Skip to content
       </a>
+      <CursorGlow />
       <ScrollManager />
       <Navbar />
       <Outlet />
+      <BottomBar />
     </>
   )
 }

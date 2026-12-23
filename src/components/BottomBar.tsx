@@ -1,0 +1,51 @@
+import type { ReactElement } from 'react'
+import { useLocation } from 'react-router-dom'
+import { usePrefs } from '../lib/prefs'
+import { useScrollSpy } from '../lib/useScrollSpy'
+
+const ITEMS = [
+  { id: 'top', label: 'Home', icon: 'home' },
+  { id: 'work', label: 'Work', icon: 'work' },
+  { id: 'stack', label: 'Stack', icon: 'stack' },
+  { id: 'contact', label: 'Contact', icon: 'contact' },
+] as const
+
+const ICONS: Record<string, ReactElement> = {
+  home: <path d="M3 10.5 12 3l9 7.5M5.5 9.5V20h13V9.5M9.5 20v-5.5h5V20" />,
+  work: <path d="M3 8.5h18v11H3zM9 8.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2.5M3 13h18" />,
+  stack: <path d="m12 3 8 4.5-8 4.5-8-4.5L12 3ZM4 12.5 12 17l8-4.5M4 16.5 12 21l8-4.5" />,
+  contact: <path d="M4 5.5h16v11H9l-5 4v-15Z" />,
+}
+
+export function BottomBar() {
+  const { reduced } = usePrefs()
+  const loc = useLocation()
+  const active = useScrollSpy(['top', 'work', 'stack', 'contact'])
+
+  const go = (id: string) => (e: React.MouseEvent) => {
+    if (loc.pathname !== '/') return
+    e.preventDefault()
+    document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+  }
+
+  return (
+    <div className="bottom-bar">
+      <nav aria-label="Sections">
+        {ITEMS.map((item) => (
+          <a
+            key={item.id}
+            href={`/#${item.id}`}
+            onClick={go(item.id)}
+            className={active === item.id ? 'on' : ''}
+            aria-current={active === item.id ? 'true' : undefined}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              {ICONS[item.icon]}
+            </svg>
+            <span>{item.label}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  )
+}
