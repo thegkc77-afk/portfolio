@@ -10,9 +10,9 @@ export function Home() {
     <>
       <Hero />
       <main id="main">
+        <About />
         <Skills />
         <Work />
-        <About />
         <Contact />
       </main>
       <Footer />
