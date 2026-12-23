@@ -4,11 +4,12 @@ import { Link, useLocation } from 'react-router-dom'
 import { usePrefs } from '../lib/prefs'
 import { useScrollSpy } from '../lib/useScrollSpy'
 
-const LINKS = [
-  { id: 'stack', label: 'Stack' },
-  { id: 'work', label: 'Work' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
+const LINKS: { id: string; label: string; n?: string }[] = [
+  { id: 'top', label: 'Home' },
+  { id: 'stack', label: 'Stack', n: '01' },
+  { id: 'work', label: 'Work', n: '02' },
+  { id: 'about', label: 'About', n: '03' },
+  { id: 'contact', label: 'Contact', n: '04' },
 ]
 
 export function Navbar() {
@@ -16,13 +17,11 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
   const { reduced } = usePrefs()
   const loc = useLocation()
-  const spy = useScrollSpy(['stack', 'work', 'about', 'contact'])
-  const [atTop, setAtTop] = useState(true)
+  const spy = useScrollSpy(['top', 'stack', 'work', 'about', 'contact'])
 
   useEffect(() => {
     const on = () => {
       setCondensed(window.scrollY > 80)
-      setAtTop(window.scrollY < window.innerHeight * 0.6)
     }
     on()
     window.addEventListener('scroll', on, { passive: true })
@@ -45,7 +44,7 @@ export function Navbar() {
     }
   }, [open])
 
-  const active = atTop ? null : spy
+  const active = spy
 
   const go = (id: string) => (e: React.MouseEvent) => {
     setOpen(false)
@@ -115,17 +114,17 @@ export function Navbar() {
             </div>
 
             <nav className="menu-links">
-              {LINKS.map((l, i) => (
+              {LINKS.map((l) => (
                 <m.a
                   key={l.id}
                   href={`/#${l.id}`}
                   onClick={go(l.id)}
                   initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: reduced ? 0.12 : 0.4, delay: reduced ? 0 : 0.04 * i, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: reduced ? 0.12 : 0.4, delay: reduced ? 0 : 0.04 * LINKS.indexOf(l), ease: [0.22, 1, 0.36, 1] }}
                 >
                   <span>{l.label}</span>
-                  <span className="idx">0{i + 1}</span>
+                  <span className="idx">{l.n}</span>
                 </m.a>
               ))}
             </nav>
