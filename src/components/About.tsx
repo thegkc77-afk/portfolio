@@ -34,7 +34,7 @@ export function About() {
     <section className="about" id="about">
       <div className="wrap">
         <div className="sec-label">
-          <span className="n">01</span> About
+          <span className="n">03</span> About
         </div>
         <div className="about-grid">
           <p className="statement">

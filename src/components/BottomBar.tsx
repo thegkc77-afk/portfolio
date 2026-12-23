@@ -5,8 +5,8 @@ import { useScrollSpy } from '../lib/useScrollSpy'
 
 const ITEMS = [
   { id: 'top', label: 'Home', icon: 'home' },
-  { id: 'work', label: 'Work', icon: 'work' },
   { id: 'stack', label: 'Stack', icon: 'stack' },
+  { id: 'work', label: 'Work', icon: 'work' },
   { id: 'contact', label: 'Contact', icon: 'contact' },
 ] as const
 
@@ -20,7 +20,7 @@ const ICONS: Record<string, ReactElement> = {
 export function BottomBar() {
   const { reduced } = usePrefs()
   const loc = useLocation()
-  const active = useScrollSpy(['top', 'work', 'stack', 'contact'])
+  const active = useScrollSpy(['top', 'stack', 'work', 'about', 'contact'])
 
   const go = (id: string) => (e: React.MouseEvent) => {
     if (loc.pathname !== '/') return

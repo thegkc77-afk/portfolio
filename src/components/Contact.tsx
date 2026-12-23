@@ -6,7 +6,7 @@ export function Contact() {
       <div className="wrap">
         <div className="contact-inner">
           <div className="sec-label">
-            <span className="n">03</span> Contact
+            <span className="n">04</span> Contact
           </div>
 
           <Reveal>

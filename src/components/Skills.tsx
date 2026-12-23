@@ -12,7 +12,9 @@ export function Skills() {
     <section className="skills" id="stack">
       <div className="wrap">
         <div className="skills-head">
-          <div className="sec-label">Stack</div>
+          <div className="sec-label">
+            <span className="n">01</span> Stack
+          </div>
         </div>
         <dl className="skill-rows">
           {ROWS.map((r, i) => (
