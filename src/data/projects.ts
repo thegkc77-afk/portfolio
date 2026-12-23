@@ -45,6 +45,37 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'cambedor',
+    name: 'Cambedor',
+    category: 'Platform',
+    role: 'Front-end · Live',
+    stack: 'React · Vite · React Router · Framer Motion',
+    oneLine:
+      'A three-role platform for student opportunities: companies post campaigns, students apply, an admin approves both before they go live.',
+    live: 'https://cambedor-nu.vercel.app',
+    code: 'https://github.com/thegkc77-afk/cambedor',
+    shot: 'cambedor',
+    detail: {
+      what: [
+        'Companies post campaigns: the brief, the objectives, the skills wanted, the dates and the reward.',
+        'Students browse them, open one, apply, and follow the application from a student dashboard.',
+        'An admin side approves companies and campaigns before they go live, and sees the students, applications and activity across the platform.',
+        'Three role dashboards, student, company and admin, share one React app.',
+      ],
+      how: [
+        'Routes are grouped by role in src/routes/AppRoutes.jsx behind a ProtectedRoute that takes allowedRoles, so a student URL does not open as a company.',
+        'State is one DataContext (src/context/DataContext.jsx) holding campaigns, students, companies, applications, activities and notifications, each seeded from src/data/ and persisted to localStorage.',
+        'Sign-in is one demo account per role in src/context/AuthContext.jsx, kept in localStorage as cambedor_user. There is no server behind it yet.',
+        'The three dashboards are assembled from the same parts, Button, Tabs, Modal, DataTable, Badge and EmptyState under src/components/common, so the admin side and the student side do not drift apart.',
+        'Framer Motion carries the hero and the page transitions; the styling is plain CSS with custom properties in src/index.css.',
+      ],
+      change: [
+        'Everything is client-side: seeded campaigns and localStorage standing in for a database. Pointing the campaigns and applications at an Express API is the next real step, and until then nothing a visitor does survives another device.',
+        'Approval is a status flag on the company and campaign objects. It needs a server-side check before it can mean anything.',
+      ],
+    },
+  },
+  {
     slug: 'blognest',
     name: 'BlogNest',
     category: 'Platform',
@@ -136,6 +167,7 @@ export const projects: Project[] = [
     stack: 'React Native · Expo · Express · Socket.IO',
     oneLine: 'Nearby discovery, instant pairing and real-time chat, in beta.',
     code: 'https://github.com/thegkc77-afk/social_discovery_app',
+    shot: 'vibematch',
     detail: {
       what: [
         'Sign in with an email code, set a profile and a radius, and see people nearby.',
@@ -156,7 +188,5 @@ export const projects: Project[] = [
     },
   },
 ]
-
-export const clientWork = { name: 'Cup2Eat', line: 'Edible-cup startup site, built to their brand' }
 
 export const bySlug = (slug: string) => projects.find((p) => p.slug === slug)

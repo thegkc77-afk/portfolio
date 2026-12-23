@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { clientWork, projects } from '../data/projects'
+import { projects } from '../data/projects'
 import { usePrefs } from '../lib/prefs'
 import { Reveal } from './Reveal'
 
@@ -26,7 +26,7 @@ export function Work() {
           <h2 className="work-title">Projects</h2>
           <div className="rule" />
           <div className="work-meta">
-            <b>6 built</b> · 4 live · 2025–2026
+            <b>6 built</b> · 5 live · 2025–2026
           </div>
         </div>
 
@@ -87,26 +87,15 @@ export function Work() {
             <Reveal key={p.slug} delay={(i % 2) * 0.06}>
               <article className="card">
                 <Link to={`/work/${p.slug}`} viewTransition={!lite} className="shot" aria-label={`${p.name}, case study`}>
-                  {p.shot ? (
-                    <span className="frame">
-                      <img
-                        {...shot(p.shot)}
-                        alt={`${p.name} home page`}
-                        loading="lazy"
-                        style={{ viewTransitionName: `shot-${p.slug}` }}
-                      />
-                    </span>
-                  ) : (
-                    <span className="tpanel">
-                      <span className="chip">In beta</span>
-                      <span>
-                        <span className="wordmark">VibeMatch</span>
-                        <span className="sub">React Native · Expo</span>
-                      </span>
-                      <span className="phone" aria-hidden="true" />
-                    </span>
-                  )}
-                  {p.shot && <span className="chip">{p.category}</span>}
+                  <span className="frame">
+                    <img
+                      {...shot(p.shot!)}
+                      alt={`${p.name} screen`}
+                      loading="lazy"
+                      style={{ viewTransitionName: `shot-${p.slug}` }}
+                    />
+                  </span>
+                  <span className="chip">{p.category}</span>
                   <span className="open">
                     <span className="ar">↗</span>
                   </span>
@@ -145,16 +134,6 @@ export function Work() {
           ))}
         </div>
 
-        <Reveal delay={0.06}>
-          <div className="client">
-            <div className="l">
-              <div className="tag">Client work</div>
-              <h3>{clientWork.name}</h3>
-              <p>{clientWork.line}</p>
-            </div>
-            <div className="r">Case study on request →</div>
-          </div>
-        </Reveal>
       </div>
     </section>
   )

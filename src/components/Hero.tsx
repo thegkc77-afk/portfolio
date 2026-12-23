@@ -43,12 +43,6 @@ export function Hero() {
       <span className="spark b" aria-hidden="true" />
       <span className="spark c" aria-hidden="true" />
 
-      <m.div className="eyebrow" initial={from(10)} animate={{ opacity: 1, y: 0 }} transition={d(0.08)}>
-        <span className="bar" />
-        B.Tech CSE (AI &amp; ML) · 2nd year
-        <span className="bar" />
-      </m.div>
-
       <m.p className="hi" initial={from(12)} animate={{ opacity: 1, y: 0 }} transition={d(0.14)}>
         Hi, I&apos;m Gautam Kumar
       </m.p>
@@ -78,7 +72,7 @@ export function Hero() {
 
       <m.p className="hero-sub" initial={from(16)} animate={{ opacity: 1, y: 0 }} transition={d(0.42)}>
         I build web apps end to end. React and TypeScript in front, Node, Express and MongoDB behind.{' '}
-        <b>Four projects are live right now, two are still in progress.</b>
+        <b>Five projects are live right now, one is still in progress.</b>
       </m.p>
 
       <div className="cta-row">

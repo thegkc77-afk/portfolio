@@ -128,8 +128,9 @@ html.lite .capsule, html.lite .capsule.on { background: rgba(10, 10, 11, 0.94); 
   color: var(--muted); padding: 8px 12px; border-radius: 9px;
   transition: color var(--t-fast) ease-out, background var(--t-fast) ease-out;
 }
-.cap-links a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+.cap-links a:hover { color: var(--accent); background: rgba(255, 255, 255, 0.05); text-shadow: 0 0 0.8px currentColor; }
 .cap-links a.on { color: var(--ink); }
+.cap-links a.on:hover { color: var(--accent); text-shadow: 0 0 0.8px currentColor; }
 .cap-links .pip { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0; transition: opacity var(--t-fast) ease-out; }
 .cap-links a.on .pip { opacity: 1; }
 
@@ -165,7 +166,9 @@ html.lite .capsule, html.lite .capsule.on { background: rgba(10, 10, 11, 0.94); 
   font-size: 34px; font-weight: 600; letter-spacing: -0.025em;
   padding: 18px 0; border-bottom: 1px solid var(--line-soft);
 }
-.menu-links a .idx { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--dim); }
+.menu-links a .idx { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--dim); transition: color var(--t-fast) ease-out; }
+.menu-links a:hover { color: var(--accent); }
+.menu-links a:hover .idx { color: var(--accent); }
 .menu-foot { display: flex; flex-direction: column; gap: 16px; margin-top: auto; }
 .menu-mail { font-size: 15px; color: var(--ink); border-bottom: 1px solid rgba(255, 74, 23, 0.5); padding-bottom: 6px; align-self: flex-start; }
 .menu-profiles { display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
@@ -190,7 +193,7 @@ html.lite .capsule, html.lite .capsule.on { background: rgba(10, 10, 11, 0.94); 
 .hero {
   position: relative; min-height: 100svh; display: flex; flex-direction: column;
   align-items: center; justify-content: center; text-align: center;
-  padding: 120px var(--pad) 150px; overflow: hidden;
+  padding: 120px var(--pad) 96px; overflow: hidden;
 }
 .grid-bg {
   position: absolute; inset: 0; pointer-events: none;
@@ -230,7 +233,7 @@ html.lite .grid-bg { display: none; }
 .cta:hover .ar { transform: translate(3px, 2px); }
 .cta.ghost { background: transparent; border: 1px solid rgba(255, 255, 255, 0.18); color: var(--ink); font-weight: 500; }
 .cta.ghost:hover { background: rgba(255, 255, 255, 0.06); }
-.scroll-cue { position: absolute; bottom: 118px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.scroll-cue { margin: 54px auto 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .scroll-cue span { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.26em; color: var(--dim); }
 .chev { width: 26px; height: 12px; position: relative; }
 .chev:before, .chev:after { content: ""; position: absolute; top: 0; width: 15px; height: 2px; background: var(--accent); border-radius: 2px; }
@@ -342,29 +345,6 @@ html.lite .marquee .group, html.rm .marquee .group { flex-wrap: wrap; white-spac
 .card .role { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
 .card .stack-line { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-top: 9px; }
 .card p { font-size: 14px; line-height: 21px; color: var(--muted); margin: 12px 0 0; }
-
-.tpanel {
-  position: relative; margin: 12px 12px 0; height: 330px; border-radius: 9px; overflow: hidden;
-  background: radial-gradient(120% 90% at 30% 10%, #241a16 0%, #141416 55%, #0f0f11 100%);
-  display: flex; flex-direction: column; justify-content: space-between; padding: 18px;
-}
-.card .shot .tpanel .chip { position: static; align-self: flex-start; }
-.tpanel .wordmark, .tpanel .sub { display: block; }
-.tpanel .wordmark { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: #fff; opacity: 0.92; }
-.tpanel .sub { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); margin-top: 6px; }
-.phone { position: absolute; right: 26px; bottom: -46px; width: 118px; height: 240px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 22px; background: rgba(255, 255, 255, 0.02); }
-.phone:before { content: ""; position: absolute; left: 50%; top: 9px; transform: translateX(-50%); width: 34px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.2); }
-.phone:after {
-  content: ""; position: absolute; left: 12px; right: 12px; top: 26px; height: 1px; background: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 18px 0 rgba(255, 255, 255, 0.1), 0 36px 0 rgba(255, 255, 255, 0.1), 0 54px 0 rgba(255, 255, 255, 0.1), 0 72px 0 rgba(255, 255, 255, 0.1);
-}
-
-.client { margin-top: 26px; display: flex; align-items: center; justify-content: space-between; gap: 30px; border: 1px solid var(--line); border-radius: 14px; padding: 22px 28px; background: rgba(255, 255, 255, 0.015); }
-.client .l { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
-.client .tag { color: var(--dim); }
-.client h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
-.client p { font-size: 13px; color: var(--muted); margin: 0; }
-.client .r { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 12px; white-space: nowrap; }
 
 /* ---------- contact ---------- */
 .contact { padding: 120px 0 0; position: relative; border-top: 1px solid var(--line-soft); }
@@ -493,11 +473,8 @@ html.lite .marquee .group, html.rm .marquee .group { flex-wrap: wrap; white-spac
   .feature .fshot img { height: 210px; }
   .feature h2 { font-size: 34px; }
   .feature .fbody { padding: 2px 8px 12px; }
-  .card .shot img, .tpanel { height: 210px; }
-  .tpanel .wordmark { font-size: 30px; }
-  .phone { display: none; }
+  .card .shot img { height: 210px; }
   .card h3 { font-size: 22px; }
-  .client { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px; }
   .contact { padding-top: 76px; }
   .giant2 { font-size: 38px; }
   .contact .sub { font-size: 16px; line-height: 26px; }
@@ -520,5 +497,4 @@ html.lite .marquee .group, html.rm .marquee .group { flex-wrap: wrap; white-spac
 .feature .fshot a { display: block; }
 .feature .fshot img { display: block; }
 .card .shot .frame { display: block; }
-.card .shot .tpanel { display: flex; }
 .giant2 > div { display: block; }
