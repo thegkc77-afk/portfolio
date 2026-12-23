@@ -1,6 +1,7 @@
 import { m } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { usePrefs } from '../lib/prefs'
+import { StructureFlowCollection } from '../shaders/structure-flow/StructureFlowCollection'
 import { Scramble } from './Scramble'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -39,6 +40,9 @@ export function Hero() {
         animate={{ opacity: 1 }}
         transition={still ? { duration: 0.12 } : { duration: 0.6, ease: 'linear' }}
       />
+      <div className="shader-frame">
+        <StructureFlowCollection variant="structure-flow" speed={reduced ? 0 : 1} pointSize={0.08} opacity={0.4} maskStart={0.2} maskSolid={0.5} />
+      </div>
       <span className="spark a" aria-hidden="true" />
       <span className="spark b" aria-hidden="true" />
       <span className="spark c" aria-hidden="true" />
