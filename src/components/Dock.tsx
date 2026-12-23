@@ -2,14 +2,15 @@ import { useEffect, useState } from 'react'
 import { useScrollSpy } from '../lib/useScrollSpy'
 
 const ITEMS = [
-  { id: 'stack', label: 'Stack' },
-  { id: 'work', label: 'Work' },
+  { id: 'top', label: 'Home' },
   { id: 'about', label: 'About' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'work', label: 'Project' },
   { id: 'contact', label: 'Contact' },
 ]
 
 export function Dock() {
-  const spy = useScrollSpy(['stack', 'work', 'about', 'contact'])
+  const spy = useScrollSpy(['top', 'about', 'stack', 'work', 'contact'])
   const [atTop, setAtTop] = useState(true)
   useEffect(() => {
     const on = () => setAtTop(window.scrollY < window.innerHeight * 0.6)

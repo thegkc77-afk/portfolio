@@ -4,12 +4,10 @@ import { Link, useLocation } from 'react-router-dom'
 import { usePrefs } from '../lib/prefs'
 import { useScrollSpy } from '../lib/useScrollSpy'
 
-const LINKS: { id: string; label: string; n?: string }[] = [
-  { id: 'top', label: 'Home' },
-  { id: 'stack', label: 'Stack', n: '01' },
-  { id: 'work', label: 'Work', n: '02' },
-  { id: 'about', label: 'About', n: '03' },
-  { id: 'contact', label: 'Contact', n: '04' },
+const LINKS = [
+  { id: 'about', label: 'About' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'work', label: 'Work' },
 ]
 
 export function Navbar() {
@@ -17,7 +15,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
   const { reduced } = usePrefs()
   const loc = useLocation()
-  const spy = useScrollSpy(['top', 'stack', 'work', 'about', 'contact'])
+  const spy = useScrollSpy(['top', 'about', 'stack', 'work', 'contact'])
 
   useEffect(() => {
     const on = () => {
@@ -124,7 +122,6 @@ export function Navbar() {
                   transition={{ duration: reduced ? 0.12 : 0.4, delay: reduced ? 0 : 0.04 * LINKS.indexOf(l), ease: [0.22, 1, 0.36, 1] }}
                 >
                   <span>{l.label}</span>
-                  <span className="idx">{l.n}</span>
                 </m.a>
               ))}
             </nav>
