@@ -21,7 +21,7 @@ export function Work() {
       <div className="wrap">
         <div className="work-head">
           <div className="sec-label" style={{ justifyContent: 'center' }}>
-            <span className="n">02</span> Selected work
+            <span className="n">03</span> Selected work
           </div>
           <h2 className="work-title">Projects</h2>
           <div className="rule" />
