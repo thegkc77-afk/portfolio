@@ -13,7 +13,7 @@ export function Skills() {
       <div className="wrap">
         <div className="skills-head">
           <div className="sec-label">
-            <span className="n">01</span> Stack
+            <span className="n">02</span> Stack
           </div>
         </div>
         <dl className="skill-rows">
