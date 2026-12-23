@@ -2,6 +2,7 @@ import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { usePrefs } from '../lib/prefs'
+import { useScrollSpy } from '../lib/useScrollSpy'
 
 const LINKS = [
   { id: 'work', label: 'Work' },
@@ -15,9 +16,14 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
   const { reduced } = usePrefs()
   const loc = useLocation()
+  const spy = useScrollSpy(['work', 'about', 'stack', 'contact'])
+  const [atTop, setAtTop] = useState(true)
 
   useEffect(() => {
-    const on = () => setCondensed(window.scrollY > 80)
+    const on = () => {
+      setCondensed(window.scrollY > 80)
+      setAtTop(window.scrollY < window.innerHeight * 0.6)
+    }
     on()
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
@@ -39,29 +45,45 @@ export function Navbar() {
     }
   }, [open])
 
+  const active = atTop ? null : spy
+
+  const go = (id: string) => (e: React.MouseEvent) => {
+    setOpen(false)
+    if (loc.pathname === '/') {
+      e.preventDefault()
+      document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+    }
+  }
+
   return (
     <>
-      <header className={`chrome ${condensed ? 'on' : ''}`}>
-        <Link to="/" className="brand" aria-label="Gautam Kumar, home">
+      <header className={`capsule ${condensed ? 'on' : ''}`}>
+        <Link to="/" className="brand" aria-label="Gautam Kumar, home" onClick={() => setOpen(false)}>
           <span className="mark">GK</span>
           <span className="name">GAUTAM KUMAR</span>
         </Link>
 
-        <div className="chrome-meta" aria-hidden="true">
-          <div className="meta-col">
-            <span>Based in</span>Patna, Bihar, India
-          </div>
-          <div className="meta-col">
-            <span>Open to</span>Internships &amp; freelance
-          </div>
-        </div>
+        <nav className="cap-links" aria-label="Sections">
+          {LINKS.map((l) => (
+            <a
+              key={l.id}
+              href={`/#${l.id}`}
+              onClick={go(l.id)}
+              className={active === l.id ? 'on' : ''}
+              aria-current={active === l.id ? 'true' : undefined}
+            >
+              <span className="pip" />
+              {l.label}
+            </a>
+          ))}
+        </nav>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <a className="btn-contact" href="/#contact">
-            <span className="arrow">→</span>Contact
+        <div className="cap-right">
+          <a className="cap-cta" href="/#contact" onClick={go('contact')}>
+            Contact <span className="ar">→</span>
           </a>
           <button
-            className="menu-btn"
+            className={`menu-btn ${open ? 'open' : ''}`}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -77,33 +99,52 @@ export function Navbar() {
           <m.div
             id="mobile-menu"
             className="menu"
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reduced ? 0.12 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: reduced ? 0.12 : 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
-            <nav>
+            <div className="menu-top">
+              <div className="brand">
+                <span className="mark">GK</span>
+                <span className="name">GAUTAM KUMAR</span>
+              </div>
+              <button className="menu-btn open" aria-label="Close menu" onClick={() => setOpen(false)}>
+                <i />
+              </button>
+            </div>
+
+            <nav className="menu-links">
               {LINKS.map((l, i) => (
                 <m.a
                   key={l.id}
                   href={`/#${l.id}`}
-                  onClick={() => setOpen(false)}
-                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                  onClick={go(l.id)}
+                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: reduced ? 0.12 : 0.4, delay: reduced ? 0 : 0.04 * i, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  {l.label}
+                  <span>{l.label}</span>
+                  <span className="idx">0{i + 1}</span>
                 </m.a>
               ))}
             </nav>
-            <div className="foot">
-              <a href="mailto:gautam.quad@medhaviskillsuniversity.in">gautam.quad@medhaviskillsuniversity.in</a>
-              <a href="https://github.com/thegkc77-afk" target="_blank" rel="noreferrer noopener">
-                github.com/thegkc77-afk ↗
+
+            <div className="menu-foot">
+              <a className="menu-mail" href="mailto:gautam.quad@medhaviskillsuniversity.in">
+                gautam.quad@medhaviskillsuniversity.in
               </a>
-              <a href="https://www.linkedin.com/in/gautamkumarcharan" target="_blank" rel="noreferrer noopener">
-                linkedin.com/in/gautamkumarcharan ↗
-              </a>
+              <div className="menu-profiles">
+                <a href="https://github.com/thegkc77-afk" target="_blank" rel="noreferrer noopener">
+                  GitHub ↗
+                </a>
+                <a href="https://www.linkedin.com/in/gautamkumarcharan" target="_blank" rel="noreferrer noopener">
+                  LinkedIn ↗
+                </a>
+                <a href="https://wa.me/918298258664" target="_blank" rel="noreferrer noopener">
+                  WhatsApp ↗
+                </a>
+              </div>
             </div>
           </m.div>
         )}
