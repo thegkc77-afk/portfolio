@@ -6,6 +6,7 @@ import { CursorGlow } from './components/CursorGlow'
 import { Navbar } from './components/Navbar'
 import { ScrollManager } from './components/ScrollManager'
 import { PrefsProvider } from './lib/prefs'
+import { GamesPage } from './pages/GamesPage'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
 
@@ -32,6 +33,7 @@ const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Home /> },
+      { path: 'games', element: <GamesPage /> },
       {
         path: 'work/:slug',
         element: (
