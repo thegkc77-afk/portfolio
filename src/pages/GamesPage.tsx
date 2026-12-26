@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom'
+import { Reveal } from '../components/Reveal'
 import { games } from '../data/games'
-import { Reveal } from './Reveal'
 
 const shot = (name: string) => ({
   src: `/shots/${name}-1280.webp`,
@@ -9,17 +10,21 @@ const shot = (name: string) => ({
   height: 800,
 })
 
-export function Games() {
+export function GamesPage() {
   const live = games.filter((g) => g.live).length
 
   return (
-    <section className="games" id="games">
+    <main className="games-page" id="main">
       <div className="wrap">
+        <Link to="/" className="back">
+          ← Home
+        </Link>
+
         <div className="games-head">
           <div className="sec-label" style={{ justifyContent: 'center' }}>
             <span className="n">04</span> Play
           </div>
-          <h2 className="games-title">Games</h2>
+          <h1 className="games-title">Games</h1>
           <div className="rule" />
           <div className="games-meta">
             <b>
@@ -77,7 +82,13 @@ export function Games() {
             </Reveal>
           ))}
         </div>
+
+        <div className="games-foot">
+          <Link to="/" className="back">
+            ← Back home
+          </Link>
+        </div>
       </div>
-    </section>
+    </main>
   )
 }

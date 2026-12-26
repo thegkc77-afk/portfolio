@@ -1,16 +1,18 @@
 import type { ReactElement } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { usePrefs } from '../lib/prefs'
 import { useScrollSpy } from '../lib/useScrollSpy'
 
-const ITEMS = [
+type Item = { id: string; label: string; icon: string; to?: string }
+
+const ITEMS: Item[] = [
   { id: 'top', label: 'Home', icon: 'home' },
   { id: 'about', label: 'About', icon: 'about' },
   { id: 'stack', label: 'Stack', icon: 'stack' },
   { id: 'work', label: 'Project', icon: 'work' },
-  { id: 'games', label: 'Games', icon: 'games' },
+  { id: 'games', label: 'Games', icon: 'games', to: '/games' },
   { id: 'contact', label: 'Contact', icon: 'contact' },
-] as const
+]
 
 const ICONS: Record<string, ReactElement> = {
   about: <path d="M12 11a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2ZM4.8 20.6c0-3.7 3.2-6 7.2-6s7.2 2.3 7.2 6" />,
@@ -24,12 +26,19 @@ const ICONS: Record<string, ReactElement> = {
 export function BottomBar() {
   const { reduced } = usePrefs()
   const loc = useLocation()
-  const active = useScrollSpy(['top', 'about', 'stack', 'work', 'games', 'contact'])
+  const nav = useNavigate()
+  const spy = useScrollSpy(['top', 'about', 'stack', 'work', 'contact'])
+  const active = loc.pathname.startsWith('/games') ? 'games' : spy
 
-  const go = (id: string) => (e: React.MouseEvent) => {
+  const go = (item: Item) => (e: React.MouseEvent) => {
+    if (item.to) {
+      e.preventDefault()
+      nav(item.to)
+      return
+    }
     if (loc.pathname !== '/') return
     e.preventDefault()
-    document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+    document.getElementById(item.id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
   }
 
   return (
@@ -38,8 +47,8 @@ export function BottomBar() {
         {ITEMS.map((item) => (
           <a
             key={item.id}
-            href={`/#${item.id}`}
-            onClick={go(item.id)}
+            href={item.to ?? `/#${item.id}`}
+            onClick={go(item)}
             className={active === item.id ? 'on' : ''}
             aria-current={active === item.id ? 'true' : undefined}
           >

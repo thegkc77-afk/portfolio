@@ -1,14 +1,16 @@
 import { AnimatePresence, m } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { usePrefs } from '../lib/prefs'
 import { useScrollSpy } from '../lib/useScrollSpy'
 
-const LINKS = [
+type NavLink = { id: string; label: string; to?: string }
+
+const LINKS: NavLink[] = [
   { id: 'about', label: 'About' },
   { id: 'stack', label: 'Stack' },
   { id: 'work', label: 'Work' },
-  { id: 'games', label: 'Games' },
+  { id: 'games', label: 'Games', to: '/games' },
 ]
 
 export function Navbar() {
@@ -16,7 +18,8 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
   const { reduced } = usePrefs()
   const loc = useLocation()
-  const spy = useScrollSpy(['top', 'about', 'stack', 'work', 'games', 'contact'])
+  const nav = useNavigate()
+  const spy = useScrollSpy(['top', 'about', 'stack', 'work', 'contact'])
 
   useEffect(() => {
     const on = () => {
@@ -43,13 +46,20 @@ export function Navbar() {
     }
   }, [open])
 
-  const active = spy
+  const active = loc.pathname.startsWith('/games') ? 'games' : spy
 
-  const go = (id: string) => (e: React.MouseEvent) => {
+  const href = (l: NavLink) => l.to ?? `/#${l.id}`
+
+  const go = (l: NavLink) => (e: React.MouseEvent) => {
     setOpen(false)
+    if (l.to) {
+      e.preventDefault()
+      nav(l.to)
+      return
+    }
     if (loc.pathname === '/') {
       e.preventDefault()
-      document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+      document.getElementById(l.id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
     }
   }
 
@@ -65,8 +75,8 @@ export function Navbar() {
           {LINKS.map((l) => (
             <a
               key={l.id}
-              href={`/#${l.id}`}
-              onClick={go(l.id)}
+              href={href(l)}
+              onClick={go(l)}
               className={active === l.id ? 'on' : ''}
               aria-current={active === l.id ? 'true' : undefined}
             >
@@ -77,7 +87,7 @@ export function Navbar() {
         </nav>
 
         <div className="cap-right">
-          <a className="cap-cta" href="/#contact" onClick={go('contact')}>
+          <a className="cap-cta" href="/#contact" onClick={go({ id: 'contact', label: 'Contact' })}>
             Contact <span className="ar">→</span>
           </a>
           <button
@@ -116,8 +126,8 @@ export function Navbar() {
               {LINKS.map((l) => (
                 <m.a
                   key={l.id}
-                  href={`/#${l.id}`}
-                  onClick={go(l.id)}
+                  href={href(l)}
+                  onClick={go(l)}
                   initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: reduced ? 0.12 : 0.4, delay: reduced ? 0 : 0.04 * LINKS.indexOf(l), ease: [0.22, 1, 0.36, 1] }}
