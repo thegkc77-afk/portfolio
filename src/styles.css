@@ -644,3 +644,15 @@ html.lite .marquee .group, html.rm .marquee .group { flex-wrap: wrap; white-spac
 @media (max-width: 719px) {
   .footer-band { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 }
+
+/* ---------- games page ---------- */
+.games-page { padding: 140px 0 100px; }
+/* auto-fit keeps the one card centred today and seats a second game beside it later */
+.games-page .games-cards { grid-template-columns: repeat(auto-fit, 560px); justify-content: center; max-width: none; }
+.games-foot { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 28px; }
+@media (max-width: 1023px) {
+  .games-page .games-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 719px) {
+  .games-page { padding: 104px 0 130px; }
+}
