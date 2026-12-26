@@ -8,6 +8,7 @@ const LINKS = [
   { id: 'about', label: 'About' },
   { id: 'stack', label: 'Stack' },
   { id: 'work', label: 'Work' },
+  { id: 'games', label: 'Games' },
 ]
 
 export function Navbar() {
@@ -15,7 +16,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
   const { reduced } = usePrefs()
   const loc = useLocation()
-  const spy = useScrollSpy(['top', 'about', 'stack', 'work', 'contact'])
+  const spy = useScrollSpy(['top', 'about', 'stack', 'work', 'games', 'contact'])
 
   useEffect(() => {
     const on = () => {
