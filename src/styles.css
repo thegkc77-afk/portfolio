@@ -373,12 +373,12 @@ html.lite .marquee .group, html.rm .marquee .group { flex-wrap: wrap; white-spac
 .skill-row .proof { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-align: right; }
 
 /* ---------- work ---------- */
-.work { padding: 100px 0 120px; border-top: 1px solid var(--line-soft); position: relative; }
-.work-head { text-align: center; margin-bottom: 0; }
-.work-title { font-size: 82px; font-weight: 700; letter-spacing: -0.045em; text-transform: uppercase; line-height: 0.95; margin: 26px 0 0; }
+.work, .games { padding: 100px 0 120px; border-top: 1px solid var(--line-soft); position: relative; }
+.work-head, .games-head { text-align: center; margin-bottom: 0; }
+.work-title, .games-title { font-size: 82px; font-weight: 700; letter-spacing: -0.045em; text-transform: uppercase; line-height: 0.95; margin: 26px 0 0; }
 .rule { width: 360px; height: 1px; margin: 26px auto 0; background: linear-gradient(90deg, rgba(255, 74, 23, 0), var(--accent), rgba(255, 74, 23, 0)); }
-.work-meta { display: flex; justify-content: center; gap: 10px; margin-top: 22px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
-.work-meta b { color: var(--ink); font-weight: 400; }
+.work-meta, .games-meta { display: flex; justify-content: center; gap: 10px; margin-top: 22px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
+.work-meta b, .games-meta b { color: var(--ink); font-weight: 400; }
 
 .feature {
   display: grid; grid-template-columns: minmax(0, 672px) minmax(0, 1fr); gap: 38px; align-items: center;
@@ -408,6 +408,8 @@ html.lite .marquee .group, html.rm .marquee .group { flex-wrap: wrap; white-spac
 .links .sl { color: #2e2e33; }
 
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 26px; }
+/* one game so far, so its card sits centred instead of stretching a full row */
+.games-cards { grid-template-columns: 1fr; max-width: 620px; margin: 56px auto 0; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: border-color 300ms ease-out; }
 .card:hover { border-color: rgba(255, 255, 255, 0.24); }
 .card .shot { position: relative; padding: 12px 12px 0; }
@@ -571,7 +573,7 @@ html.lite .marquee .group, html.rm .marquee .group { flex-wrap: wrap; white-spac
   .statement { font-size: 32px; }
   .skill-row { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; }
   .skill-row .proof { grid-column: 2; text-align: left; }
-  .work-title { font-size: 64px; }
+  .work-title, .games-title { font-size: 64px; }
   .feature { grid-template-columns: 1fr; gap: 20px; }
   .feature .fshot img { height: 300px; }
   .feature .fbody { padding: 4px 14px 18px; }
@@ -604,8 +606,8 @@ html.lite .marquee .group, html.rm .marquee .group { flex-wrap: wrap; white-spac
   .skills { padding: 68px 0 72px; }
   .skill-row { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
   .skill-row .proof { grid-column: 1; }
-  .work { padding: 72px 0 84px; }
-  .work-title { font-size: 44px; margin-top: 18px; }
+  .work, .games { padding: 72px 0 84px; }
+  .work-title, .games-title { font-size: 44px; margin-top: 18px; }
   .rule { width: 220px; }
   .feature { margin-top: 38px; padding: 12px; }
   .feature .fshot img { height: 210px; }
